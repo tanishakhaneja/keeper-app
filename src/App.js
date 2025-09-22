@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import Header from "./components/header";
-import NoteInput from "./components/noteInput";
-import Note from "./components/note";
+import Header from "./header";
+import NoteInput from "./noteInput";
+import Note from "./note";
 import "./index.css";
 
 const App = () => {
@@ -32,3 +32,5 @@ const App = () => {
 };
 
 export default App;
+
+
