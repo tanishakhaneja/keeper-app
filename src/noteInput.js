@@ -1,18 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
+import { NotesContext } from './NotesContext';
 
-const NoteInput = ({ onAddNote }) => {
+function NoteInput() {
+	const { addNote } = useContext(NotesContext);
 	const [title, setTitle] = useState('');
 	const [content, setContent] = useState('');
 
-	const handleAdd = () => {
+	function handleAdd() {
 		if (!title.trim() || !content.trim()) {
 			alert("Please fill in both the title and content.");
 			return;
 		}
-		onAddNote(title, content);
+		addNote(title, content);
 		setTitle('');
 		setContent('');
-	};
+	}
 
 	return (
 		<div className="container my-4">

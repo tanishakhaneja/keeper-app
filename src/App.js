@@ -1,27 +1,20 @@
-import React, { useState } from "react";
+import React, { useContext } from "react";
+import { NotesContext } from "./NotesContext";
 import Header from "./header";
 import NoteInput from "./noteInput";
 import Note from "./note";
 import "./index.css";
 
-const App = () => {
-  const [notes, setNotes] = useState([]);
-
-  const addNote = (title, content) => {
-    setNotes([...notes, { id: Date.now(), title, content }]);
-  };
-
-  const deleteNote = (id) => {
-    setNotes(notes.filter((note) => note.id !== id));
-  };
+function App() {
+  const { notes } = useContext(NotesContext);
 
   return (
     <div className="bg-light d-flex flex-column" style={{ minHeight: "100vh" }}>
       <Header />
-      <NoteInput onAddNote={addNote} />
+      <NoteInput />
       <div className="d-flex flex-wrap justify-content-center flex-grow-1">
         {notes.map((note) => (
-          <Note key={note.id} {...note} onDelete={deleteNote} />
+          <Note key={note.id} {...note} />
         ))}
       </div>
       <footer className="text-center text-muted py-3 flex-shrink-0">
