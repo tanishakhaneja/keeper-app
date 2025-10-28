@@ -1,8 +1,9 @@
+
 import React, { useContext } from 'react';
 import { NotesContext } from './NotesContext';
 
 function Note({ id, title, content }) {
-	const { deleteNote } = useContext(NotesContext);
+  const { remove } = useContext(NotesContext);
 
 	return (
 		<div className="card m-3 shadow-sm" style={{ width: '18rem' }}>
@@ -11,7 +12,7 @@ function Note({ id, title, content }) {
 				<p className="card-text">{content}</p>
 				<button 
 					className="btn btn-outline-warning btn-sm" 
-					onClick={() => deleteNote(id)}
+					onClick={() => remove(id)}
 				>
 					Delete
 				</button>

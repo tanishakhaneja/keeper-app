@@ -6,34 +6,24 @@ export function NotesProvider({ children }) {
   const [notes, setNotes] = useState([]);
 
   useEffect(() => {
-    const savedNotes = localStorage.getItem('myNotes');
-    if (savedNotes) {
-      setNotes(JSON.parse(savedNotes));
+    try {
+      const raw = localStorage.getItem('myNotes');
+      if (raw) setNotes(JSON.parse(raw));
+    } catch (e) {
+      setNotes([]);
     }
   }, []);
 
   useEffect(() => {
-    if (notes.length > 0) {
-      localStorage.setItem('myNotes', JSON.stringify(notes));
-    }
+    localStorage.setItem('myNotes', JSON.stringify(notes));
   }, [notes]);
 
-  function addNote(title, content) {
-    const newNote = {
-      id: Date.now(),
-      title,
-      content
-    };
-    setNotes([...notes, newNote]);
-  }
+  const add = (title, content) => {
+    const note = { id: Date.now(), title: title || 'Untitled', content: content || '' };
+    setNotes(prev => [...prev, note]);
+  };
 
-  function deleteNote(id) {
-    setNotes(notes.filter(note => note.id !== id));
-  }
+  const remove = id => setNotes(prev => prev.filter(n => n.id !== id));
 
-  return (
-    <NotesContext.Provider value={{ notes, addNote, deleteNote }}>
-      {children}
-    </NotesContext.Provider>
-  );
+  return <NotesContext.Provider value={{ notes, add, remove }}>{children}</NotesContext.Provider>;
 }

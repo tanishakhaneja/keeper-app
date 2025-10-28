@@ -1,8 +1,9 @@
+
 import React, { useState, useContext } from 'react';
 import { NotesContext } from './NotesContext';
 
 function NoteInput() {
-	const { addNote } = useContext(NotesContext);
+  const { add } = useContext(NotesContext);
 	const [title, setTitle] = useState('');
 	const [content, setContent] = useState('');
 
@@ -11,7 +12,7 @@ function NoteInput() {
 			alert("Please fill in both the title and content.");
 			return;
 		}
-		addNote(title, content);
+		add(title, content);
 		setTitle('');
 		setContent('');
 	}
